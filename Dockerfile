@@ -50,9 +50,15 @@ FROM dunglas/frankenphp:php8.5-bookworm
 # not rebuilt on the fixed PHP yet.
 RUN php -r 'if (version_compare(PHP_VERSION, "8.5.13", "<")) { fwrite(STDERR, "PHP >= 8.5.13 required (2026-11-19 security release), got " . PHP_VERSION . PHP_EOL); exit(1); }'
 
-# Install runtime and build dependencies, build PHP extensions, then cleanup
+# Install runtime and build dependencies, build PHP extensions, then cleanup.
+# OS_PACKAGES_REV does not change what apt installs. Bump it when Debian
+# publishes security updates so this layer is not reused from cache while
+# the rest of the Dockerfile is unchanged. The FrankenPHP tag above is
+# resolved at build time, so the same rebuild picks up a newer base image.
+ARG OS_PACKAGES_REV=2026-11-29
 # This is done in a single RUN to minimize layer size
 RUN set -eux; \
+    echo "os-packages-rev ${OS_PACKAGES_REV}"; \
     # Retry logic for network resilience
     for i in 1 2 3; do \
         apt-get update && \
