@@ -16,7 +16,7 @@ Published as a **multi-arch manifest list for `linux/amd64` + `linux/arm64`**, s
 
 | Component | Version / source | Notes |
 |-----------|------------------|-------|
-| FrankenPHP | `dunglas/frankenphp:php8.5-bookworm` | PHP 8.5, mod_caddy, worker mode capable; the build fails below PHP 8.5.13 (2026-11-19 security release, including CVE-2026-129474 / CVE-2026-129496) |
+| FrankenPHP | `dunglas/frankenphp:php8.5-bookworm` | PHP 8.5, mod_caddy, worker mode capable; the build fails below PHP 8.5.13 (2026-11-19 security release, including CVE-2026-129474 / CVE-2026-129496). Debian packages come from bookworm-security at build time; bump `OS_PACKAGES_REV` in the Dockerfile to refresh them |
 | PHP extensions | `pdo_mysql`, `mysqli`, `exif`, `pcntl`, `bcmath`, `gd`, `imagick`, `zip`, `sodium`, `ffi`, `grpc`, `intl`, `opcache`, `imap`, `apcu`, `igbinary`, `redis` | `redis` (phpredis) backs Symfony Messenger's Redis Streams transport (`symfony/redis-messenger`) |
 | Composer | `composer:latest` | `/usr/bin/composer` |
 | protoc | pinned `33.2` | `/usr/local/bin/protoc` (gRPC client gen); arch-matched release asset per `TARGETARCH` |
